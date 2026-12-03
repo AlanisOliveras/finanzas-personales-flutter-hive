@@ -1,5 +1,6 @@
 // lib/store.dart
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'domain.dart';
 
 class FinanceStore {
@@ -8,24 +9,29 @@ class FinanceStore {
   final Box<dynamic> movements;
   final Box<dynamic> settings;
 
-  List<Movement> get all => movements.keys
-      .map((key) => Movement.fromMap(key as int, movements.get(key) as Map))
-      .toList()
-    ..sort((a, b) {
-      final byDate = b.date.compareTo(a.date);
-      return byDate != 0 ? byDate : b.id!.compareTo(a.id!);
-    });
+  List<Movement> get all =>
+      movements.keys
+          .map((key) => Movement.fromMap(key as int, movements.get(key) as Map))
+          .toList()
+        ..sort((a, b) {
+          final byDate = b.date.compareTo(a.date);
+          return byDate != 0 ? byDate : b.id!.compareTo(a.id!);
+        });
 
-  List<String> get categories => List<String>.from(settings.get('categories',
-          defaultValue: <String>[
-            'Alimentación',
-            'Transporte',
-            'Vivienda',
-            'Salud',
-            'Entretenimiento',
-            'Salario',
-            'Otros',
-          ]) as List);
+  List<String> get categories => List<String>.from(
+    settings.get(
+      'categories',
+      defaultValue: <String>[
+        'Alimentación',
+        'Transporte',
+        'Vivienda',
+        'Salud',
+        'Entretenimiento',
+        'Salario',
+        'Otros',
+      ],
+    ) as List,
+  );
 
   Future<void> addCategory(String name) async {
     final clean = name.trim();

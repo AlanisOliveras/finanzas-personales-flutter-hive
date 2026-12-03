@@ -5,7 +5,8 @@ int? parseCents(String text) {
   final value = text.trim().replaceAll(',', '.');
   if (!RegExp(r'^\d{1,9}(\.\d{1,2})?$').hasMatch(value)) return null;
   final parts = value.split('.');
-  final cents = int.parse(parts[0]) * 100 +
+  final cents =
+      int.parse(parts[0]) * 100 +
       (parts.length == 2 ? int.parse(parts[1].padRight(2, '0')) : 0);
   return cents > 0 ? cents : null;
 }
@@ -41,21 +42,21 @@ class Movement {
   final String note;
 
   Map<String, Object> toMap() => {
-        'type': type,
-        'cents': cents,
-        'category': category,
-        'date': DateTime(date.year, date.month, date.day).toIso8601String(),
-        'note': note,
-      };
+    'type': type,
+    'cents': cents,
+    'category': category,
+    'date': DateTime(date.year, date.month, date.day).toIso8601String(),
+    'note': note,
+  };
 
   factory Movement.fromMap(int id, Map<dynamic, dynamic> map) => Movement(
-        id: id,
-        type: map['type'] as String,
-        cents: map['cents'] as int,
-        category: map['category'] as String,
-        date: DateTime.parse(map['date'] as String),
-        note: map['note'] as String,
-      );
+    id: id,
+    type: map['type'] as String,
+    cents: map['cents'] as int,
+    category: map['category'] as String,
+    date: DateTime.parse(map['date'] as String),
+    note: map['note'] as String,
+  );
 }
 
 List<Movement> inMonth(Iterable<Movement> items, DateTime month) => items
@@ -68,8 +69,11 @@ int total(Iterable<Movement> items, String type) =>
 Map<String, int> expensesByCategory(Iterable<Movement> items) {
   final result = <String, int>{};
   for (final item in items.where((m) => m.type == 'gasto')) {
-    result.update(item.category, (value) => value + item.cents,
-        ifAbsent: () => item.cents);
+    result.update(
+      item.category,
+      (value) => value + item.cents,
+      ifAbsent: () => item.cents,
+    );
   }
   return result;
 }
